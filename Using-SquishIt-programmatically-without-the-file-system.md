@@ -18,7 +18,7 @@ The key is the `AsCached` method. The first argument is the name of your bundle 
 
 This is simple. If you are using the regular `{id}` in MVC for your identifier arguments, simply create a new controller and inherit from `SquishItController`.
 
-However, if you are either using a custom BaseController or using a different name for the typical `{id}` field (e.g. `{identifier}`) you will need to copy the SquishItController code into your own controller. An example is below:
+However, if you are either using a custom BaseController or using a different name for the typical `{id}` field (e.g. `{identifier}`) you will need to copy the SquishItController code into your own controller.  Be sure to specify that the content type is "text/css" for CSS files.  An example is below:
 
 ```c#
 // could inherit directly from SquishItController but we use "identifier" as ID parameter in route not "id"
