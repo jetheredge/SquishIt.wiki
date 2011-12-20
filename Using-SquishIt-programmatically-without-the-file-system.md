@@ -14,7 +14,7 @@ protected void Application_Start() {
 
 protected void Application_Bundle() {
     //SquishIt
-    Bundle.CSS()
+    Bundle.Css()
 	.Add("~/Content/Base.css")
 	.Add("~/Content/MainStyle.css")
 	.AsCached("main", "~/assets/css/main");
