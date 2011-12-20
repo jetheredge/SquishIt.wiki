@@ -48,7 +48,7 @@ public class AssetsController : BaseController //: SquishItController
 
 	public ActionResult Css(string identifier)
 	{
-	    return Content(Bundle.CSS().RenderCached(identifier), "text/css");
+	    return Content(Bundle.Css().RenderCached(identifier), "text/css");
 	}
 }
 ```
