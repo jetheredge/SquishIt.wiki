@@ -58,8 +58,25 @@ public class AssetsController : BaseController //: SquishItController
 Almost done. Now you just need to render your scripts to your views. Luckily, it's one line of code!
 
 ```c#
-@Bundle.CSS().MvcRenderCachedAssetTag("main")
+@Bundle.Css().MvcRenderCachedAssetTag("main")
 @Bundle.JavaScript().MvcRenderCachedAssetTag("mainscripts")
 ```
 
-You will need to import or set up the appropriate SquishIt namespace to use these in the views.
+You will need to import or set up the appropriate SquishIt namespace to use these in the views. `SquishIt.Mvc` is not referenced by default if you obtained SquishIt from Nuget. You must add a reference manually, it is stored in `/packages/SquishIt-xxx/optional/SquishIt.Mvc.dll`.
+
+It may be useful writing a Razor helper to shorten it even more:
+
+```c#
+// App_Code\Rzr.cshtml
+
+@helper Css(string key) {
+  @Bundle.Css().MvcRenderCachedAssetTag(key)
+}
+@helper Js(string key) {
+  @Bundle.Javascript().MvcRenderCachedAssetTag(key)
+}
+
+// In a view...
+@Rzr.Css("main")
+@Rzr.Js("main")
+```
