@@ -11,5 +11,6 @@ The format for the resource path is __«assemblyName»://«resourceNameFromPath�
 Example of Adding EmbeddedResource to Bundle:
 
 ```
-Bundle.JavaScript().AddEmbeddedResource("~/Content/my.js", "Web.Site.Assembly.Name://Content.my.js")
+Bundle.JavaScript()
+    .AddEmbeddedResource("~/Content/my.js", "Web.Site.Assembly.Name://Content.my.js")
 ```
