@@ -1,4 +1,4 @@
-For a basic tutorial, please go "here":http://www.codethinked.com/post/2010/05/26/SquishIt-The-Friendly-ASPNET-JavaScript-and-CSS-Squisher.aspx
+For a basic tutorial, please go "here":http://www.codethinked.com/squishit-the-friendly-aspnet-javascript-and-css-squisher
 
 [[Using SquishIt programmatically without the file system]]
 
