@@ -37,8 +37,6 @@ public class AssetsController : BaseController //: SquishItController
 	{
             // Set max-age to a year from now
             Response.Cache.SetMaxAge(TimeSpan.FromDays(365));
-            // In release, the cache breaker is appended, so always return 304 Not Modified
-            Response.StatusCode = 304;
 	    return Content(Bundle.JavaScript().RenderCached(identifier), "text/javascript");
 	}
 
@@ -46,8 +44,6 @@ public class AssetsController : BaseController //: SquishItController
 	{
             // Set max-age to a year from now
             Response.Cache.SetMaxAge(TimeSpan.FromDays(365));
-            // In release, the cache breaker is appended, so always return 304 Not Modified
-            Response.StatusCode = 304;
 	    return Content(Bundle.Css().RenderCached(identifier), "text/css");
 	}
 }
