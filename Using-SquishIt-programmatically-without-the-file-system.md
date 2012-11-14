@@ -66,10 +66,10 @@ It may be useful writing a Razor helper to shorten it even more:
 // App_Code\Rzr.cshtml
 
 @helper Css(string key) {
-  @Bundle.Css().MvcRenderCachedAssetTag(key)
+  @Bundle.Css().RenderCachedAssetTag(key)
 }
 @helper Js(string key) {
-  @Bundle.Javascript().MvcRenderCachedAssetTag(key)
+  @Bundle.JavaScript().RenderCachedAssetTag(key)
 }
 
 // In a view...
