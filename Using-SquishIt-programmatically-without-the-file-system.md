@@ -37,6 +37,13 @@ My web.config file has the following entry
   </system.webServer>
 ```
 
+Assuming that my Bundles work like this
+
+```c#
+Bundle.Css().AsCached("libs_css", "~/css/libs_#.css");
+Bundle.JavaScript().AsCached("libs_js", "~/javascript/libs_#.js");
+```
+
 The actual HTTP Handler looks like this
 
 ```c#
