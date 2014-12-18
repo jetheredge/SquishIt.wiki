@@ -23,6 +23,57 @@ protected void Application_Bundle() {
 
 The key is the `AsCached` method. The first argument is the name of your bundle (or key) and the next is the server URL SquishIt should use (the {id} is the key name, e.g. `main`). As you can probably tell, we will need an `AssetsController` in our project.
 
+## Setting up a HTTP Handler
+
+This is relatively simple, however you want to be careful on how you do your request identification. There may be a better way, but this is what works for me.
+
+My web.config file has the following entry
+
+```xml
+  <system.webServer>
+    <handlers>
+      <add path="*.css,*.js" name="BundledResourceHandler" type="BundledResourceHandler" verb="*" preCondition="integratedMode" resourceType="Unspecified" allowPathInfo="true"/>
+    </handlers>
+  </system.webServer>
+```
+
+The actual HTTP Handler looks like this
+
+```c#
+    public class BundledResourceHandler : IHttpHandler
+    {
+        public void ProcessRequest(HttpContext context)
+        {
+            var path = context.Request.FilePath;
+            var extension = VirtualPathUtility.GetExtension(path);
+            var filename = VirtualPathUtility.GetFileName(path);
+            if (filename != null)
+            {
+                if (extension == ".css")
+                {
+                    if (filename.StartsWith("libs_"))
+                    {
+                        context.Response.ClearContent();
+                        context.Response.Write(Bundle.Css().RenderCached("libs_css"));
+                        context.Response.End();
+                    }
+                }
+                else if (extension == ".js")
+                {
+                    if (filename.StartsWith("libs_"))
+                    {
+                        context.Response.ClearContent();
+                        context.Response.Write(Bundle.JavaScript().RenderCached("libs_js"));
+                        context.Response.End();
+                    }
+                }
+            }
+        }
+
+        public bool IsReusable { get { return false; } }
+    }
+```
+
 ## Setting up an AssetsController
 
 This is simple. If you are using the regular `{id}` in MVC for your identifier arguments, simply create a new controller and inherit from `SquishItController`.
