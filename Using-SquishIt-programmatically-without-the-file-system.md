@@ -23,7 +23,61 @@ protected void Application_Bundle() {
 
 The key is the `AsCached` method. The first argument is the name of your bundle (or key) and the next is the server URL SquishIt should use (the {id} is the key name, e.g. `main`). As you can probably tell, we will need an `AssetsController` in our project.
 
-## Setting up a HTTP Handler
+## Setting up an AssetsController
+
+This is simple. If you are using the regular `{id}` in MVC for your identifier arguments, simply create a new controller and inherit from `SquishItController`.
+
+However, if you are either using a custom BaseController or using a different name for the typical `{id}` field (e.g. `{identifier}`) you will need to copy the SquishItController code into your own controller.  Be sure to specify that the content type is "text/css" for your CSS bundles.  An example is below:
+
+```c#
+// could inherit directly from SquishItController but we use "identifier" as ID parameter in route not "id"
+public class AssetsController : BaseController //: SquishItController
+{
+	public ActionResult Js(string identifier)
+	{
+            // Set max-age to a year from now
+            Response.Cache.SetMaxAge(TimeSpan.FromDays(365));
+	    return Content(Bundle.JavaScript().RenderCached(identifier), "text/javascript");
+	}
+
+	public ActionResult Css(string identifier)
+	{
+            // Set max-age to a year from now
+            Response.Cache.SetMaxAge(TimeSpan.FromDays(365));
+	    return Content(Bundle.Css().RenderCached(identifier), "text/css");
+	}
+}
+```
+
+## Using SquishIt in your views
+
+Almost done. Now you just need to render your scripts to your views. Luckily, it's one line of code!
+
+```c#
+@Bundle.Css().MvcRenderCachedAssetTag("main")
+@Bundle.JavaScript().MvcRenderCachedAssetTag("mainscripts")
+```
+
+You will need to import or set up the appropriate SquishIt namespace to use these in the views. `SquishIt.Mvc` is not referenced by default if you obtained SquishIt from Nuget. You must add a reference manually, it is stored in `/packages/SquishIt-xxx/optional/SquishIt.Mvc.dll`.
+
+It may be useful writing a Razor helper to shorten it even more:
+
+```c#
+// App_Code\Rzr.cshtml
+
+@helper Css(string key) {
+  @Bundle.Css().MvcRenderCachedAssetTag(key)
+}
+@helper Js(string key) {
+  @Bundle.JavaScript().MvcRenderCachedAssetTag(key)
+}
+
+// In a view...
+@Rzr.Css("main")
+@Rzr.Js("main")
+```
+
+## Setting up a HTTP Handler (for asp.net webforms application)
 
 This is relatively simple, however you want to be careful on how you do your request identification. There may be a better way, but this is what works for me.
 
@@ -79,58 +133,4 @@ The actual HTTP Handler looks like this
 
         public bool IsReusable { get { return false; } }
     }
-```
-
-## Setting up an AssetsController
-
-This is simple. If you are using the regular `{id}` in MVC for your identifier arguments, simply create a new controller and inherit from `SquishItController`.
-
-However, if you are either using a custom BaseController or using a different name for the typical `{id}` field (e.g. `{identifier}`) you will need to copy the SquishItController code into your own controller.  Be sure to specify that the content type is "text/css" for your CSS bundles.  An example is below:
-
-```c#
-// could inherit directly from SquishItController but we use "identifier" as ID parameter in route not "id"
-public class AssetsController : BaseController //: SquishItController
-{
-	public ActionResult Js(string identifier)
-	{
-            // Set max-age to a year from now
-            Response.Cache.SetMaxAge(TimeSpan.FromDays(365));
-	    return Content(Bundle.JavaScript().RenderCached(identifier), "text/javascript");
-	}
-
-	public ActionResult Css(string identifier)
-	{
-            // Set max-age to a year from now
-            Response.Cache.SetMaxAge(TimeSpan.FromDays(365));
-	    return Content(Bundle.Css().RenderCached(identifier), "text/css");
-	}
-}
-```
-
-## Using SquishIt in your views
-
-Almost done. Now you just need to render your scripts to your views. Luckily, it's one line of code!
-
-```c#
-@Bundle.Css().MvcRenderCachedAssetTag("main")
-@Bundle.JavaScript().MvcRenderCachedAssetTag("mainscripts")
-```
-
-You will need to import or set up the appropriate SquishIt namespace to use these in the views. `SquishIt.Mvc` is not referenced by default if you obtained SquishIt from Nuget. You must add a reference manually, it is stored in `/packages/SquishIt-xxx/optional/SquishIt.Mvc.dll`.
-
-It may be useful writing a Razor helper to shorten it even more:
-
-```c#
-// App_Code\Rzr.cshtml
-
-@helper Css(string key) {
-  @Bundle.Css().MvcRenderCachedAssetTag(key)
-}
-@helper Js(string key) {
-  @Bundle.JavaScript().MvcRenderCachedAssetTag(key)
-}
-
-// In a view...
-@Rzr.Css("main")
-@Rzr.Js("main")
 ```
