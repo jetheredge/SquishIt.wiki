@@ -6,7 +6,7 @@ For a basic tutorial, please go "here":http://www.codethinked.com/squishit-the-f
 
 ### Embedded Resources
 
-The format for the resource path is __«assemblyName»://«resourceNameFromPath»__. The name of the assembly must match the default namespace for the assembly, until [this bug](https://github.com/jetheredge/SquishIt/issues/121) is resolved.
+The format for the resource path is __«assemblyName»://«resourceNameFromPath»__.
 
 Example of Adding EmbeddedResource to Bundle:
 
